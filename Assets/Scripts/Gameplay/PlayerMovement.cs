@@ -7,11 +7,12 @@ using UnityEngine.InputSystem;
 public class PlayerMovement : MonoBehaviour
 {
     // The Player's movement speed.
-    // You can change this value in Unity's Inspector.
     [SerializeField] private float moveSpeed = 5f;
 
+    // How quickly the Player turns toward the movement direction.
+    [SerializeField] private float rotationSpeed = 720f;
+
     // The force pulling the Player downward.
-    // A negative value represents gravity.
     [SerializeField] private float gravity = -9.81f;
 
     // Stores the Character Controller attached to the Player.
@@ -48,41 +49,50 @@ public class PlayerMovement : MonoBehaviour
         // Check whether a game controller is connected.
         if (Gamepad.current != null)
         {
-            // Read the movement of the controller's left stick.
+            // Read movement from the controller's left stick.
             Vector2 gamepadInput = Gamepad.current.leftStick.ReadValue();
 
-            // Use the controller input if the left stick is being moved.
+            // Use controller input if the stick is being moved.
             if (gamepadInput.sqrMagnitude > 0.01f)
             {
                 input = gamepadInput;
             }
         }
 
-        // Convert the 2D keyboard/controller input into 3D movement.
-        // The Y value is initially 0 because the Player is moving along the ground.
+        // Convert 2D input into 3D ground movement.
         Vector3 move = new Vector3(input.x, 0f, input.y);
 
-        // Prevent the Player from moving faster diagonally.
+        // Prevent faster diagonal movement.
         move = Vector3.ClampMagnitude(move, 1f);
 
-        // If the Player is touching the ground and falling,
-        // keep the Player slightly grounded.
+        // Rotate the Player to face the direction of movement.
+        if (move.sqrMagnitude > 0.01f)
+        {
+            Quaternion targetRotation = Quaternion.LookRotation(move, Vector3.up);
+
+            transform.rotation = Quaternion.RotateTowards(
+                transform.rotation,
+                targetRotation,
+                rotationSpeed * Time.deltaTime
+            );
+        }
+
+        // Keep the Player grounded.
         if (controller.isGrounded && verticalVelocity < 0f)
         {
             verticalVelocity = -2f;
         }
 
-        // Apply gravity over time.
+        // Apply gravity.
         verticalVelocity += gravity * Time.deltaTime;
 
-        // Multiply the horizontal movement by the movement speed.
+        // Apply movement speed.
         Vector3 velocity = move * moveSpeed;
 
-        // Add the vertical movement caused by gravity.
+        // Add vertical movement.
         velocity.y = verticalVelocity;
 
-        // Move the Player using the Character Controller.
-        // Time.deltaTime keeps the movement consistent across different computers.
+        // Move the Player.
         controller.Move(velocity * Time.deltaTime);
     }
 }
