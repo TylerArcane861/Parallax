@@ -6,6 +6,12 @@ using UnityEngine.InputSystem;
 [RequireComponent(typeof(CharacterController))]
 public class PlayerMovement : MonoBehaviour
 {
+    // EDITED: When this is true, the Player ignores movement input.
+    // The time-rewind system turns it on while the rewind button is held,
+    // so the Player is moved by the recorded history instead of the keyboard.
+    // It is false by default, so scenes that do not use it behave as before.
+    public static bool InputLocked;
+
     // The Player's movement speed.
     [SerializeField] private float moveSpeed = 5f;
 
@@ -25,10 +31,22 @@ public class PlayerMovement : MonoBehaviour
     {
         // Finds the Character Controller attached to this Player.
         controller = GetComponent<CharacterController>();
+
+        // Make sure the Player can move when the scene starts.
+        InputLocked = false;
     }
 
     private void Update()
     {
+        // EDITED: While time is rewinding, do nothing here.
+        // The rewind system is placing the Player at recorded positions.
+        if (InputLocked)
+        {
+            // Reset falling speed so the Player does not "remember" a fall.
+            verticalVelocity = -2f;
+            return;
+        }
+
         // Stores the direction the Player should move.
         Vector2 input = Vector2.zero;
 
