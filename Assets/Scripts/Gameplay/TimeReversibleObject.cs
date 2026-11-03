@@ -6,7 +6,7 @@ public class TimeReversibleObject : MonoBehaviour
     private Renderer objectRenderer;
     private Collider objectCollider;
 
-    private void Start()
+    private void Awake()
     {
         objectRenderer = GetComponent<Renderer>();
         objectCollider = GetComponent<Collider>();
@@ -14,12 +14,12 @@ public class TimeReversibleObject : MonoBehaviour
 
     private void Update()
     {
-        // Keyboard: R
+        // Press R on the keyboard.
         bool keyboardPressed =
             Keyboard.current != null &&
             Keyboard.current.rKey.wasPressedThisFrame;
 
-        // Controller: A button on Xbox / Cross button on PlayStation
+        // Press A on Xbox or Cross on PlayStation.
         bool controllerPressed =
             Gamepad.current != null &&
             Gamepad.current.buttonSouth.wasPressedThisFrame;
@@ -32,10 +32,20 @@ public class TimeReversibleObject : MonoBehaviour
 
     private void ReverseTime()
     {
-        // Toggle the object's visibility and collision.
+        if (objectRenderer == null)
+        {
+            return;
+        }
+
+        // Toggle the object's visibility.
         bool shouldBeVisible = !objectRenderer.enabled;
 
         objectRenderer.enabled = shouldBeVisible;
-        objectCollider.enabled = shouldBeVisible;
+
+        // Toggle collision with the object.
+        if (objectCollider != null)
+        {
+            objectCollider.enabled = shouldBeVisible;
+        }
     }
 }
