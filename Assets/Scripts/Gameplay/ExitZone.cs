@@ -12,6 +12,20 @@ public class ExitZone : MonoBehaviour
         if (other.GetComponentInParent<PlayerMovement>() != null)
         {
             playerReachedExit = true;
+
+            // EDITED: Switch off the rewind power now that the puzzle is finished.
+            // (Does nothing in scenes that have no TimeRewindController.)
+            if (TimeRewindController.Instance != null)
+            {
+                TimeRewindController.Instance.Finish();
+            }
+
+            // EDITED: Tell the on-screen display the puzzle is complete, so it
+            // stops showing "door closed" hints.
+            if (PuzzleHUD.Instance != null)
+            {
+                PuzzleHUD.Instance.MarkComplete();
+            }
         }
     }
 
@@ -30,6 +44,7 @@ public class ExitZone : MonoBehaviour
         messageStyle.normal.textColor = Color.white;
 
         // Display the completion message in the center of the screen.
+        // EDITED: the text now reads "Prototype Complete!"
         GUI.Box(
             new Rect(
                 Screen.width / 2 - 250,
@@ -37,7 +52,7 @@ public class ExitZone : MonoBehaviour
                 500,
                 100
             ),
-            "PROTOTYPE COMPLETE!",
+            "Prototype Complete!",
             messageStyle
         );
     }
