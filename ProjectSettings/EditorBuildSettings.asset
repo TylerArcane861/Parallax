@@ -6,6 +6,21 @@ EditorBuildSettings:
   serializedVersion: 2
   m_Scenes:
   - enabled: 1
+    path: Assets/Scenes/Testing/Parallax_Level1.unity
+    guid: dadd439d913cee04b8732c3a75c35643
+  - enabled: 1
+    path: Assets/Scenes/Testing/Parallax_Level2.unity
+    guid: 3599a574c3b774a49979dc68a759e3e9
+  - enabled: 1
+    path: Assets/Scenes/Testing/Parallax_Level3.unity
+    guid: b52f510ebf7f65640815426dad4dc2ac
+  - enabled: 1
+    path: Assets/Scenes/Testing/Parallax_Level4.unity
+    guid: fcb5899bc9fd8a946bdd3e87533613da
+  - enabled: 1
+    path: Assets/Scenes/Testing/Parallax_ThreeRooms.unity
+    guid: 82fdc9765f4b5764a862bc28dcd2ec32
+  - enabled: 1
     path: Assets/Scenes/SampleScene.unity
     guid: 99c9720ab356a0642a771bea13969a05
   m_configObjects:
