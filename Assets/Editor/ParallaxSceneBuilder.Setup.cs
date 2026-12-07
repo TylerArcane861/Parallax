@@ -148,7 +148,8 @@ public static partial class ParallaxSceneBuilder
 
         // The old interaction script only logs notes to the Console; the new
         // Interactor handles levers and prompts. Disable (do not remove) the old one here.
-        PlayerInteraction old = player.GetComponent<PlayerInteraction>();
+        // Looked up by name so the builder still compiles when that old script is absent.
+        Behaviour old = player.GetComponent("PlayerInteraction") as Behaviour;
         if (old != null) old.enabled = false;
 
         AddIfMissing<PlayerPusher>(player);
