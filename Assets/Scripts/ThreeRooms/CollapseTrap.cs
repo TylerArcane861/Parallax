@@ -4,9 +4,9 @@ using UnityEngine;
 namespace ParallaxGame
 {
     // CollapseTrap
-    // -------------------------------------------------------------------------
+    
     // An invisible trigger area. The first time the player WALKS INTO it, it
-    // releases a set of CollapsingPlanks (a falling beam, a bridge collapsing...)
+    // releases a set of CollapsingPlanks (a falling beam, a bridge collapsing)
     // one after another.
     //
     // It remembers whether it has fired. When time is reversed far enough, the

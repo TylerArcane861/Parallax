@@ -3,21 +3,7 @@ using UnityEngine;
 namespace ParallaxGame
 {
     // SequenceLock
-    // -------------------------------------------------------------------------
-    // A combination lock made of levers ("bells"). The levers must be pulled in
-    // one particular ORDER.
-    //
-    //  * Levers are numbered by their position in the list (1st lever = bell 1).
-    //  * "Solution" is the order of bell numbers that opens the lock, e.g. 1,3,4,2.
-    //  * A correct pull is accepted and the lock waits for the next one.
-    //  * A wrong pull silences every bell: all levers switch off and the player
-    //    must start again.
-    //  * When the whole order has been rung, Solved becomes true (a Door can
-    //    listen to that).
-    //
-    // The lock's progress is saved in the rewind history, so reversing time can
-    // undo a mistake: the bells ring again and the progress comes back.
-    // Put a RewindBody on the same object.
+    
     public class SequenceLock : MonoBehaviour, IRewindState
     {
         [SerializeField] private Lever[] levers;

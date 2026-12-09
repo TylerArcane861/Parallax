@@ -3,16 +3,8 @@ using UnityEngine;
 namespace ParallaxGame
 {
     // Lever
-    // -------------------------------------------------------------------------
-    // A lever the player pulls with the Interact button.
-    //
-    //   Latch Seconds = 0  -> a normal switch: pull it to turn it on or off.
-    //   Latch Seconds > 0  -> a TIMED lever: it turns on, then turns itself off
-    //                         after that many seconds. A bar next to it shows
-    //                         how much time is left.
-    //
-    // The lever remembers its state in the rewind history, so reversing time can
-    // give a timed lever its seconds back (or undo a pull).
+    
+
     public class Lever : Interactable, IRewindState
     {
         [SerializeField] private float latchSeconds = 0f;

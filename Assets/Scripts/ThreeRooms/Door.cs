@@ -3,17 +3,7 @@ using UnityEngine;
 namespace ParallaxGame
 {
     // Door
-    // -------------------------------------------------------------------------
-    // A gate that slides down into the floor when its conditions are met.
-    //
-    //   * It watches a list of pressure plates and levers.
-    //   * "Require All" = every one must be on (otherwise any one is enough).
-    //   * "Hold Seconds" = how long the door stays open after the conditions stop
-    //     being true (0 = closes right away).
-    //
-    // The door remembers whether it is open and how many hold-seconds are left,
-    // so reversing time can hold a closing door open or bring back a closed one.
-    // Put a RewindBody on the same object.
+ 
     public class Door : MonoBehaviour, IRewindState
     {
         [SerializeField] private PressurePlate[] plates;

@@ -4,14 +4,7 @@ using UnityEngine.InputSystem;
 namespace ParallaxGame
 {
     // Interactor
-    // -------------------------------------------------------------------------
-    // Lives on the Player. Every frame it finds the closest Interactable within
-    // reach, shows its prompt, and uses it when the Interact button is pressed.
-    //
-    //   Keyboard:   E
-    //   Controller: West button (X on Xbox, Square on PlayStation)
-    //
-    // (The South button is reserved for reversing time.)
+   
     public class Interactor : MonoBehaviour
     {
         private Interactable current;

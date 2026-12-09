@@ -3,19 +3,7 @@ using UnityEngine;
 namespace ParallaxGame
 {
     // MovingPlatform
-    // -------------------------------------------------------------------------
-    // A ferry (or lift) that travels back and forth between two points, pausing
-    // at each end so things can get on and off.
-    //
-    //  * Crates ride it for real: it is a kinematic physics body, so friction and
-    //    side rails carry them along.
-    //  * The player rides it too: the player's CharacterController does not move
-    //    with platforms by itself, so this script carries the player along.
-    //  * Its place in the schedule is saved in the rewind history. Rewinding the
-    //    world runs the ferry backward (it comes back to you if you missed it);
-    //    the player is never rewound and keeps walking.
-    //
-    // Needs a Rigidbody, a BoxCollider (the deck), and a RewindBody.
+    
     [RequireComponent(typeof(Rigidbody))]
     public class MovingPlatform : MonoBehaviour, IRewindState
     {

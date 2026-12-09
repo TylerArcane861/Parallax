@@ -5,21 +5,6 @@ using UnityEngine.SceneManagement;
 
 namespace ParallaxGame
 {
-    // GameFlow
-    // -------------------------------------------------------------------------
-    // Runs the story and the rules of ONE LEVEL of the game. The game has four
-    // levels, each its own scene with a few rooms:
-    //
-    //   * Level 1 starts with the opening dialogue (he barely escaped... by reversing time?)
-    //   * Levels 2-4 start with a level title card.
-    //   * Reaching a level's exit fades out and loads the NEXT level's scene.
-    //   * The last level ends with the Professor, the blinding light, and the end screen.
-    //
-    // It also reacts to the collapsing beam and bridge, keeps track of the current room
-    // and its checkpoint, respawns the player when they fall or get crushed, and restarts
-    // the current room (Backspace / Select) or the whole game (F5).
-    //
-    // The player is NEVER rewound. Only the world is.
     public class GameFlow : MonoBehaviour
     {
         public static GameFlow Instance { get; private set; }

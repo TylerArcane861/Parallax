@@ -3,12 +3,7 @@ using UnityEngine;
 namespace ParallaxGame
 {
     // PressurePlate
-    // -------------------------------------------------------------------------
-    // A floor plate that is pressed by WEIGHT. Anything with a Rigidbody (a crate,
-    // a barrel) or the player standing on it counts. It checks a small box just
-    // above the plate using real physics, so it works with pushed crates.
-    //
-    // Other scripts (like Door) simply read IsPressed.
+   
     public class PressurePlate : MonoBehaviour
     {
         [Tooltip("Half-size of the box that detects weight, above the plate.")]

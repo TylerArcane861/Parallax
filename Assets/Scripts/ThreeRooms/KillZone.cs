@@ -2,11 +2,7 @@ using UnityEngine;
 
 namespace ParallaxGame
 {
-    // KillZone
-    // -------------------------------------------------------------------------
-    // An invisible box (a pit, a chasm). If the player's centre enters it, they
-    // are sent back to the last checkpoint. Crates and other objects are NOT
-    // affected: they simply fall in, which is what the rewind power can undo.
+    
     public class KillZone : MonoBehaviour
     {
         [SerializeField] private Vector3 size = new Vector3(4f, 2f, 4f);

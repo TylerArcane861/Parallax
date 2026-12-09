@@ -4,20 +4,7 @@ using UnityEngine;
 namespace ParallaxGame
 {
     // ProceduralGait
-    // -------------------------------------------------------------------------
-    // The imported protagonist has no animation clips and no Animator, so this
-    // script animates the skeleton by hand to give a proper walk and run.
-    //
-    // What it does:
-    //   * The step cycle advances with the DISTANCE the player really moves, so
-    //     the feet match the ground speed (no skating) at any speed.
-    //   * It blends smoothly: standing -> walking -> running.
-    //   * Legs swing, knees bend, ankles keep the feet level.
-    //   * Hips sway and roll, the spine twists the opposite way, the head stays
-    //     steady, and the body leans forward as speed increases.
-    //   * Arms hang at the sides (no T-pose), swing opposite to the legs, and
-    //     the elbows bend more when running.
-    //   * Standing still: gentle breathing and a slow weight shift.
+ 
     //
     // Put this on the character MODEL (a child of the Player).
     public class ProceduralGait : MonoBehaviour

@@ -3,15 +3,7 @@ using UnityEngine;
 namespace ParallaxGame
 {
     // RoomZone
-    // -------------------------------------------------------------------------
-    // An invisible box covering a whole room. When the player walks in:
-    //   * the room title banner appears
-    //   * the objective and hint are updated
-    //   * the room's spawn point becomes the checkpoint (for respawns/restarts)
-    //   * optional thoughts are shown in the dialogue box
-    //
-    // Set "Is Victory" on the last zone: walking into it wins the game.
-    // Set "Manual" on the first room: the story starts it after the intro.
+  
     public class RoomZone : MonoBehaviour
     {
         [SerializeField] private int roomIndex = 0;

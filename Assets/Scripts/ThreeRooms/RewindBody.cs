@@ -4,11 +4,7 @@ using UnityEngine;
 namespace ParallaxGame
 {
     // IRewindState
-    // -------------------------------------------------------------------------
-    // Some objects have more going on than "where am I?". A door is open or
-    // closed, a lever has a countdown. If a script on the same object implements
-    // this interface, RewindBody saves that extra state too and puts it back
-    // when time is rewound.
+ 
     public interface IRewindState
     {
         // Give the recorder the current state (a whole number and a decimal).
@@ -18,20 +14,8 @@ namespace ParallaxGame
         void ApplyRewindState(int id, float value);
     }
 
-    // RewindBody
-    // -------------------------------------------------------------------------
-    // Put this on anything that should travel back in time.
-    //
-    //  * While time runs forward, it saves a snapshot 50 times per second:
-    //    position, rotation, physics velocity, and any extra state.
-    //  * While the player holds the rewind button, it plays those snapshots
-    //    backward (one per physics step, so at normal speed).
-    //  * Physics objects are made "kinematic" during the rewind so they can be
-    //    moved freely, then handed back to the physics engine with the velocity
-    //    they had at that moment. A crate rewound out of a pit is a real crate
-    //    again, not a fake.
-    //
-    // The PLAYER never has this script, so the player is never rewound.
+    
+     // The PLAYER never has this script, so the player is never rewound.
     [DisallowMultipleComponent]
     public class RewindBody : MonoBehaviour
     {

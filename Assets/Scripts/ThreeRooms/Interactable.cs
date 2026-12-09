@@ -3,11 +3,7 @@ using UnityEngine;
 
 namespace ParallaxGame
 {
-    // Interactable
-    // -------------------------------------------------------------------------
-    // Base class for anything the player can use with the Interact button
-    // (levers, notes, and so on). The Interactor script on the player looks for
-    // the closest Interactable and shows its prompt.
+   
     public abstract class Interactable : MonoBehaviour
     {
         // Every Interactable in the scene.

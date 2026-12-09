@@ -3,7 +3,7 @@ using UnityEngine;
 namespace ParallaxGame
 {
     // Crusher
-    // -------------------------------------------------------------------------
+
     // A heavy stamping slab that waits up high, slams down to the floor, then
     // rises again. If the player is under it when it is down, they are crushed
     // and sent back to the last checkpoint.

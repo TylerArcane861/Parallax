@@ -3,12 +3,7 @@ using UnityEngine;
 namespace ParallaxGame
 {
     // PlayerPusher
-    // -------------------------------------------------------------------------
-    // A CharacterController (the player's collider) does not push physics
-    // objects on its own. This script lets the player shove crates, barrels and
-    // other Rigidbodies by walking into them.
-    //
-    // Put it on the Player.
+  
     public class PlayerPusher : MonoBehaviour
     {
         [Tooltip("How fast (metres per second) the player can shove an object.")]

@@ -2,14 +2,7 @@ using UnityEngine;
 
 namespace ParallaxGame
 {
-    // CollapsingPlank
-    // -------------------------------------------------------------------------
-    // A beam or bridge plank that hangs in place (frozen) until it is released.
-    // Once released it becomes a normal physics object and falls under gravity.
-    //
-    // It remembers whether it has been released, so reversing time puts it back
-    // up where it hung and freezes it again.
-    // Needs a Rigidbody and a RewindBody on the same object.
+
     public class CollapsingPlank : MonoBehaviour, IRewindState
     {
         [Tooltip("How much random spin the piece gets when it falls (0 = drops straight).")]

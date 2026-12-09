@@ -5,16 +5,7 @@ namespace ParallaxGame
 {
     // TimeAnchor
     // -------------------------------------------------------------------------
-    // Marks an object (like the Lecture Hall cart) that time reversal cannot touch.
-    //
-    //   * It always looks different: steel body, pale ice-white glowing trim and a
-    //     floating padlock. Everything rewindable in the game is wood, brass or
-    //     violet-lit, so the ice-white glow becomes "this ignores rewinding".
-    //     The glow breathes slowly, like a held breath.
-    //
-    //   * When the player holds the rewind button while near it, the glow flares,
-    //     flickers and a dull buzz plays. The first time, the player thinks out loud
-    //     about why. Later attempts show a short reminder instead.
+ 
     public class TimeAnchor : MonoBehaviour
     {
         [SerializeField] private string objectName = "cart";

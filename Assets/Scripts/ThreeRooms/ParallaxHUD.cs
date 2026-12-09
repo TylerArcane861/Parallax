@@ -7,16 +7,7 @@ namespace ParallaxGame
 {
     // ParallaxHUD
     // -------------------------------------------------------------------------
-    // Draws all the on-screen text for the three-room game:
-    //   * Objective and hint (top-left)
-    //   * Time-reversal meter and status (top-right)
-    //   * Interaction prompt (bottom-centre)
-    //   * Dialogue box with typewriter text (bottom-centre)
-    //   * Controls reminder (bottom-left)
-    //   * Room banner, toast messages, fades, violet rewind tint, ending screen
-    //
-    // The whole interface is built from code when the game starts, so the scene
-    // only needs one object with this script on it.
+   
     public class ParallaxHUD : MonoBehaviour
     {
         public static ParallaxHUD Instance { get; private set; }

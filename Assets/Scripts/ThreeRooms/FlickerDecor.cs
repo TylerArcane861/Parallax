@@ -3,7 +3,6 @@ using UnityEngine;
 namespace ParallaxGame
 {
     // FlickerDecor
-    // -------------------------------------------------------------------------
     // Makes a light flicker like a candle or fire. Purely decorative.
     [RequireComponent(typeof(Light))]
     public class FlickerDecor : MonoBehaviour
