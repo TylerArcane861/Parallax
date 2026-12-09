@@ -18,6 +18,6 @@ Unity 6, version 6000.3.11f1
 
 | Asset | Creator |
 | --- | --- |
-| Y Bot walking animation | Mixamo, by Adobe |
+|Character walking animation | Mixamo, by Adobe |
 | Protagonist body, hair and clothing | Blender |
 | Unity URP template and tutorial files | Unity Technologies |
